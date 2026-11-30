@@ -518,7 +518,7 @@ try {
   await page.locator('main ul li', { hasText: 'Shipping Policy' }).locator('button:text-is("Edit")').click()
   await page.waitForSelector('text=The page')
   const shippingWords = `Orders leave us within one business day, written by the end to end check, ${Date.now()}.`
-  await page.locator('textarea').filter({ hasText: 'Orders are typically processed' }).fill(shippingWords)
+  await page.locator('textarea').filter({ hasText: 'Business days are Monday to Friday' }).fill(shippingWords)
   await page.waitForSelector('text=Saved as a draft')
   const [policyPreview] = await Promise.all([context.waitForEvent('page'), page.click('button:text-is("Preview")')])
   await policyPreview.waitForURL(/\/shipping\?preview/)
